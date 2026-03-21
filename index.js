@@ -3,41 +3,45 @@ const inputEl = document.getElementById("input")
 const copyIconEl = document.querySelector(".fa-copy")
 const alertContainerEl = document.querySelector(".alert-container")
 
- copyIconEl.addEventListener("click" , () => {
-         copyPassword();
-     alertContainerEl.classList.remove("active")
-     setTimeout(() => {
-        alertContainerEl.classList.add("active")
-     },1000)
- })
+copyIconEl.addEventListener("click", () => {
+    if (inputEl.value) {
+        copyPassword();
+        alertContainerEl.classList.remove("active")
+        setTimeout(() => {
+            alertContainerEl.classList.add("active")
+        }, 1000)
 
-btnEl.addEventListener("click" ,() => {
-    createPassword()
-    
+    }
 
 })
 
-function createPassword () {
+btnEl.addEventListener("click", () => {
+    createPassword()
+
+
+})
+
+function createPassword() {
     const chars = "0123456789abcdefghijklmnopqrstuvwxyz!@#$%&*_+-:{}[]ABCDEFGHIGKLMNOPQRSTUVWXYZ";
-    const passwordLength = 14 ;
-    let password = "" ;
+    const passwordLength = 14;
+    let password = "";
     for (let index = 0; index < passwordLength; index++) {
         const randomNum = Math.floor(Math.random() * chars.length)
-        password += chars.substring(randomNum,randomNum +1);
+        password += chars.substring(randomNum, randomNum + 1);
         console.log(randomNum, password);
-        
-        
+
+
     }
     inputEl.value = password;
     alertContainerEl.innerText = password + "copied!"
-   
+
 
 }
 
-function copyPassword () {
+function copyPassword() {
     inputEl.select();
-    inputEl.setSelectionRange(0,9999)
+    inputEl.setSelectionRange(0, 9999)
     navigator.clipboard.writeText(inputEl.value)
-    
-    
+
+
 }
