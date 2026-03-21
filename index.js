@@ -6,6 +6,9 @@ const alertContainerEl = document.querySelector(".alert-container")
  copyIconEl.addEventListener("click" , () => {
          copyPassword();
      alertContainerEl.classList.remove("active")
+     setTimeout(() => {
+        alertContainerEl.classList.add("active")
+     },1000)
  })
 
 btnEl.addEventListener("click" ,() => {
